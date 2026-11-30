@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ACADEMY, LINKS } from "./links";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nav = [
   { label: "학원소개", href: "#about" },
   { label: "레슨과목", href: "#lessons" },
@@ -23,7 +25,7 @@ const lessons = [
     body: "개개인의 음색을 분석해 최적의 사운드를 찾아주는 보이스 브랜딩. 레코딩 수업과 작곡·미디까지 나만의 아티스트 포트폴리오를 완성합니다.",
     tags: ["보컬", "작곡", "미디"],
     grad: "from-rose-400 to-orange-300",
-    img: "/images/mic.jpg",
+    img: `${BASE}/images/mic.jpg`,
   },
   {
     no: "02",
@@ -31,7 +33,7 @@ const lessons = [
     body: "클래식한 기초부터 세련된 재즈 화성까지 아우르는 건반 수업, 기초 코드부터 장르별 화려한 솔로잉까지 선율의 깊이를 더하는 통기타·일렉 수업.",
     tags: ["피아노", "기타"],
     grad: "from-sky-400 to-indigo-400",
-    img: "/images/keys.jpg",
+    img: `${BASE}/images/keys.jpg`,
   },
   {
     no: "03",
@@ -39,7 +41,7 @@ const lessons = [
     body: "음악의 심장을 뛰게 하는 탄탄한 그루브와 리듬 섹션 교육. 모든 파트가 모여 실전 무대를 완성하는 비손만의 앙상블 합주로 이어집니다.",
     tags: ["드럼", "베이스", "앙상블"],
     grad: "from-emerald-400 to-teal-400",
-    img: "/images/drums.jpg",
+    img: `${BASE}/images/drums.jpg`,
   },
 ];
 
@@ -51,10 +53,10 @@ const values = [
 ];
 
 const programs = [
-  { cat: "취미", title: "취미반", desc: "처음이어도 괜찮아요. 좋아하는 곡으로 시작하는 즐거운 레슨", grad: "from-amber-300 to-orange-400", img: "/images/guitar.jpg" },
-  { cat: "입시", title: "입시반", desc: "실용음악과 입시 실기·이론·모의 오디션 집중 준비", grad: "from-violet-400 to-fuchsia-500", img: "/images/mixer.jpg" },
-  { cat: "공연", title: "정기 발표회", desc: "배운 실력을 무대에서 펼치는 수강생 발표 무대", grad: "from-cyan-400 to-blue-500", img: "/images/stage.jpg", href: LINKS.blog },
-  { cat: "영상", title: "레슨 영상", desc: "유튜브에서 수강생 커버·레슨 영상을 만나보세요", grad: "from-red-400 to-rose-500", img: "/images/headphones.jpg", href: LINKS.youtube },
+  { cat: "취미", title: "취미반", desc: "처음이어도 괜찮아요. 좋아하는 곡으로 시작하는 즐거운 레슨", grad: "from-amber-300 to-orange-400", img: `${BASE}/images/guitar.jpg` },
+  { cat: "입시", title: "입시반", desc: "실용음악과 입시 실기·이론·모의 오디션 집중 준비", grad: "from-violet-400 to-fuchsia-500", img: `${BASE}/images/mixer.jpg` },
+  { cat: "공연", title: "정기 발표회", desc: "배운 실력을 무대에서 펼치는 수강생 발표 무대", grad: "from-cyan-400 to-blue-500", img: `${BASE}/images/stage.jpg`, href: LINKS.blog },
+  { cat: "영상", title: "레슨 영상", desc: "유튜브에서 수강생 커버·레슨 영상을 만나보세요", grad: "from-red-400 to-rose-500", img: `${BASE}/images/headphones.jpg`, href: LINKS.youtube },
 ];
 
 const news = [
@@ -104,7 +106,7 @@ export default function Home() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-neutral-200/70 bg-white/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
           <a href="#" className="flex shrink-0 items-center gap-2 text-lg font-extrabold text-neutral-900">
-            <Image src="/images/logo.png" alt="" width={36} height={36} className="rounded-full" />
+            <Image src={`${BASE}/images/logo.png`} alt="" width={36} height={36} className="rounded-full" />
             <span>
             비손<span className="text-amber-500">실용음악</span>
             <span className="ml-1 text-sm font-medium text-neutral-500">명덕학원</span></span>
@@ -128,7 +130,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative flex min-h-screen items-center overflow-hidden bg-neutral-950 px-4 text-white">
-        <Image src="/images/dials.jpg" alt="" fill priority className="object-cover opacity-50" />
+        <Image src={`${BASE}/images/dials.jpg`} alt="" fill priority className="object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/70 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(251,191,36,.35),transparent_45%),radial-gradient(circle_at_80%_60%,rgba(168,85,247,.35),transparent_45%),radial-gradient(circle_at_50%_100%,rgba(14,165,233,.25),transparent_50%)]" />
         <div className="absolute inset-0 opacity-10 [background-image:repeating-linear-gradient(90deg,#fff_0_1px,transparent_1px_80px)]" />
@@ -173,7 +175,7 @@ export default function Home() {
           </p>
         </div>
         <a href={LINKS.blog} target="_blank" rel="noopener noreferrer" className="mt-16 block overflow-hidden rounded-2xl shadow-lg">
-          <Image src="/images/intro.png" alt="비손실용음악학원 1회 무료 체험, 전 지점 연습실 24시간 사용 가능" width={966} height={330} className="h-auto w-full" />
+          <Image src={`${BASE}/images/intro.png`} alt="비손실용음악학원 1회 무료 체험, 전 지점 연습실 24시간 사용 가능" width={966} height={330} className="h-auto w-full" />
         </a>
         <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 lg:grid-cols-4">
           {stats.map((s) => (
