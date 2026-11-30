@@ -109,7 +109,7 @@ export default function Home() {
             <Image src={`${BASE}/images/logo.png`} alt="" width={36} height={36} className="rounded-full" />
             <span>
             비손<span className="text-amber-500">실용음악</span>
-            <span className="ml-1 text-sm font-medium text-neutral-500">명덕학원</span></span>
+</span>
           </a>
           <nav className="hidden gap-8 text-[15px] font-medium lg:flex">
             {nav.map((n) => (

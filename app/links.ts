@@ -10,7 +10,7 @@ export const LINKS = {
 };
 
 export const ACADEMY = {
-  name: "비손 실용음악 명덕학원",
+  name: "비손 실용음악학원",
   address: "대구광역시 중구 중앙대로 268, 4층",
   nearby: "명덕역 5번 출구 인근",
 };
