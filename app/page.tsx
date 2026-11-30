@@ -317,7 +317,7 @@ export default function Home() {
             <p className="text-base font-bold text-white">{ACADEMY.name}</p>
             <p>주소 : {ACADEMY.address} ({ACADEMY.nearby})</p>
             {LINKS.phone && <p>TEL : {LINKS.phone}</p>}
-            <p className="pt-3">© {new Date().getFullYear()} {ACADEMY.name}. All rights reserved.</p>
+            <p className="pt-3">© 2026 {ACADEMY.name}. All rights reserved.</p>
           </div>
           <div className="flex gap-2">
             <Icon type="youtube" />
